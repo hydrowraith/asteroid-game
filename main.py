@@ -1,6 +1,7 @@
 import pygame
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -8,18 +9,40 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
 
     running = True
+    clock = pygame.time.Clock()
+    dt = 0.0
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # Player is the name of the class, not an instance of it
+    # This must be done before any Player objects are created
+    Player.containers = (updatable, drawable)
+    andy = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
 
     while running:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-    
-    screen.fill("black")
-    pygame.display.flip()
+        #1ST FILL THE STAGE
+        screen.fill("black")
+
+        #2ND UPDATE PEOPLE AND ASTEROIDS
+        for ups in updatable:
+            ups.update(dt)
+
+        #3RD DRAW THE PEOPLE AND ASTEROIDS
+        for draw in drawable:
+            draw.draw(screen)
+
+        #4TH RENDER THE GAME
+        pygame.display.flip()
+        dt = clock.tick(60) / 1000
 
 
 
