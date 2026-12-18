@@ -47,11 +47,19 @@ def main():
         for ups in updatable:
             ups.update(dt)
 
-        for ass in asteroids:
-            if andy.collides_with(ass):
+        for asteroid in asteroids:
+            #HIT ANDY(AKA PLAYER)
+            if andy.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            #HITS SHOOT(AKA BULLETS)
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
+
 
         #3RD DRAW THE PEOPLE AND ASTEROIDS
         for drew in drawable:
